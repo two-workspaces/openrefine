@@ -33,7 +33,7 @@ The image is built from the official Linux release (checksum-verified) on Eclips
 
 If `REFINE_USERNAME`, `REFINE_PASSWORD` or `REFINE_MEMORY` is invalid, the domain shows a page naming the setting to fix instead of starting OpenRefine without a password. The deploy logs say the same.
 
-**Memory.** The Java heap is set to half the service's memory limit, between 160 MB and 2 GB. Set `REFINE_MEMORY` (for example `3G`) to choose it yourself. OpenRefine holds open projects in memory, so large files need more: a 0.5 GB service handles files of a few MB; give it 2 GB or more for files with hundreds of thousands of rows. MEMORY_FIGURES
+**Memory.** The Java heap is set from the service's memory limit: half of it, or the limit less 384 MB if that is more, between 160 MB and 2 GB. Set `REFINE_MEMORY` (for example `3G`) to choose it yourself. OpenRefine holds open projects in memory, so large files need more: a 0.5 GB service handles files of a few MB; give it 2 GB or more for files with hundreds of thousands of rows. In our tests OpenRefine idled at about 170 MB. With a 0.5 GB limit it handled a 240,000-row project (15 MB CSV) plus an 80,000-row one; a third large project ran the heap out, which fails that one action and leaves OpenRefine running. With 1 GB, four projects totalling 800,000 rows stayed open at about 760 MB. Allow roughly $2 per month for memory when idle, more while large projects are open, plus CPU, storage and traffic.
 
 Reconciliation and "add column by fetching URLs" call outside services over HTTPS, which Railway allows. Extensions you install go in `/data/extensions`.
 
