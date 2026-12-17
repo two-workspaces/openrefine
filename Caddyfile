@@ -20,9 +20,11 @@
 		basic_auth {
 			{$REFINE_USERNAME} {$REFINE_PASSWORD_HASH}
 		}
-		# OpenRefine only answers requests addressed to the loopback interface.
+		# OpenRefine only answers requests addressed to the loopback interface,
+		# and its redirects name that address: make them relative to the domain.
 		reverse_proxy 127.0.0.1:3333 {
 			header_up Host 127.0.0.1:3333
+			header_down Location ^http://127\.0\.0\.1:3333 ""
 		}
 	}
 }
