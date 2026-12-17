@@ -1,0 +1,7 @@
+{
+  "name": "OpenRefine",
+  "short_name": "OpenRefine",
+  "description": "Clean, transform and reconcile messy data in the browser, with a password",
+  "category": "Analytics",
+  "image": "https://raw.githubusercontent.com/OpenRefine/OpenRefine/3.10.1/main/webapp/modules/core/images/logo-gem-126.svg"
+}

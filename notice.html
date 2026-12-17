@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenRefine needs a setting</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #1d1d1f; }
+  code { background: #f2f2f2; padding: 0 .25rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>OpenRefine is not started yet</h1>
+<p>This deployment is waiting for a valid setting, so OpenRefine stays off instead of running without a password.</p>
+<p>Open the service's <strong>Variables</strong> tab in Railway and check:</p>
+<ul>
+  <li><code>REFINE_USERNAME</code>: letters, digits, dots, dashes or underscores.</li>
+  <li><code>REFINE_PASSWORD</code>: at least 12 characters, no spaces.</li>
+  <li><code>REFINE_MEMORY</code>, if you set it: a size such as <code>768M</code> or <code>2G</code>.</li>
+</ul>
+<p>Railway redeploys after you save. The deploy logs name the setting that was rejected. Your projects on the volume are untouched.</p>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "buckets": {},
+  "services": {
+    "965474e3-1980-441a-8cbb-f188ee8ec17a": {
+      "icon": "https://raw.githubusercontent.com/OpenRefine/OpenRefine/3.10.1/main/webapp/modules/core/images/logo-gem-126.svg",
+      "name": "OpenRefine",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/openrefine",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "healthcheckPath": "/healthz",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/data"
+      },
+      "volumeMounts": {
+        "8458f8b4-74f2-496b-bb05-82a849eb33d8": {
+          "mountPath": "/data"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Web port. Keep this in sync with the public domain.",
+          "isOptional": false
+        },
+        "REFINE_USERNAME": {
+          "defaultValue": "admin",
+          "description": "Username for the sign-in prompt in front of OpenRefine.",
+          "isOptional": false
+        },
+        "REFINE_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password for the sign-in prompt, 12+ characters. Change it here and redeploy.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}
