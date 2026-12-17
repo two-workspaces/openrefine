@@ -21,8 +21,9 @@ DATA_DIR="${REFINE_DATA_DIR:-/data}"
 [[ "$REFINE_PASSWORD" =~ ^[^[:space:]]+$ ]] \
   || notice "REFINE_PASSWORD must not contain spaces"
 
-# Heap: an explicit REFINE_MEMORY wins. Otherwise half the container's memory limit,
-# between 160M and 2G, which leaves room for metaspace, threads and Caddy.
+# Heap: an explicit REFINE_MEMORY wins. Otherwise half the container's memory limit or
+# the limit less 384M, whichever is larger, between 160M and 2G. That leaves room for
+# metaspace, threads and Caddy (measured ~185M at 0.5 GB, ~250M at 1 GB).
 if [[ -n "${REFINE_MEMORY:-}" ]]; then
   [[ "$REFINE_MEMORY" =~ ^[0-9]+[MmGg]$ ]] \
     || notice "REFINE_MEMORY must be a size such as 768M or 2G"
@@ -34,7 +35,9 @@ else
     limit=$(cat /sys/fs/cgroup/memory/memory.limit_in_bytes)
   fi
   if [[ "$limit" =~ ^[0-9]+$ ]] && (( limit < 1 << 40 )); then
-    heap=$(( limit / 1024 / 1024 / 2 ))
+    mib=$(( limit / 1024 / 1024 ))
+    heap=$(( mib / 2 ))
+    (( mib - 384 > heap )) && heap=$(( mib - 384 ))
     (( heap < 160 )) && heap=160
     (( heap > 2048 )) && heap=2048
   else
