@@ -4,5 +4,6 @@
   "description": "Clean, transform and reconcile messy data in the browser, with a password",
   "category": "Analytics",
   "image": "https://raw.githubusercontent.com/OpenRefine/OpenRefine/3.10.1/main/webapp/modules/core/images/logo-gem-126.svg",
-  "id": "3d681154-b721-453f-8a58-4f27a9523e4a"
+  "id": "3d681154-b721-453f-8a58-4f27a9523e4a",
+  "published": true
 }
